@@ -1,0 +1,28 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build GTest (g++)",
+            "type": "shell",
+            "command": "g++",  // Assumes Winlibs g++ is in PATH
+            "args": [
+                "-std=c++17",
+                "-I", "${workspaceFolder}/googletest-master/googletest/include",  // Adjusted to match your dir (googletest-master)
+                "-I", "${workspaceFolder}/googletest-master/googlemock/include",  // Keep if using gmock features
+                "${workspaceFolder}/test_cases_cau2.cpp",  // Or change to test.cpp if that's the main file
+                "D:/KTPM/Tuan1/Code/googletest/build/lib/libgtest.a",  // Update if you rebuild
+                "D:/KTPM/Tuan1/Code/googletest/build/lib/libgtest_main.a",
+                "-pthread",  // Add for Google Test threading
+                "-o", "${workspaceFolder}/build/runTests.exe"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": ["$gcc"],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        }
+    ]
+}
